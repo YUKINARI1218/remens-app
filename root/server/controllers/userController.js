@@ -11,6 +11,7 @@ exports.getUser = async (req, res) => {
         if (!user) {
             return res.status(404).json({ 
                 success: false, 
+                code: "NOT_FOUND",
                 message: "ユーザーが見つかりません" 
             });
         }

@@ -9,7 +9,7 @@ exports.adjustRank = async (req, res) => {
         await Admin.updateRankWithHistory(userId, rank);
         res.status(200).json({ success: true });
     } catch (error) {
-        res.status(500).json({ success: false, code: "DATABASE_ERROR" }); [11]
+        res.status(500).json({ success: false, code: "SERVER_ERROR" })
     }
 };
 

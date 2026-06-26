@@ -5,7 +5,14 @@ exports.findByUsername = async (username) => {
     // 命名規約: points, streak_daysはINT型として取得されるよう注意 [4, 5]
     const sql = 'SELECT id, name, points, streak_days, event_date FROM users WHERE username = ?';
     const [rows] = await db.execute(sql, [username]);
-    return rows;
+    return rows[0];
+};
+
+// ユーザー情報をIDで取得（プロフィール表示用）
+exports.findById = async (id) => {
+    const sql = 'SELECT id, name, total_points, rank FROM users WHERE id = ?';
+    const [rows] = await db.execute(sql, [id]);
+    return rows[0];
 };
 
 // ユーザー設定を更新（設定機能用）
