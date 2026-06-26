@@ -35,13 +35,13 @@ export default function Login({ onLogin }: LoginProps) {
       if (response.ok) {
         // 2. ログイン成功！
         console.log('ログイン成功！', data.user);
-        
+
         // ユーザーの権限（role）によって飛ばす画面を変える
         if (data.user.role === 'admin') {
           onLogin('admin', data.user); // 変更: ユーザー情報を渡す
           navigate('/dashboard');
         } else {
-          onLogin('user', data.user);  // 変更: ユーザー情報を渡す
+          onLogin('user', data.user); // 変更: ユーザー情報を渡す
           navigate('/mobile');
         }
       } else {
@@ -94,11 +94,17 @@ export default function Login({ onLogin }: LoginProps) {
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label htmlFor="userId" className="block text-sm mb-2 text-gray-700">
+              <label
+                htmlFor="userId"
+                className="block text-sm mb-2 text-gray-700"
+              >
                 ユーザーID
               </label>
               <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+                <User
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  size={20}
+                />
                 <input
                   id="userId"
                   type="text"
@@ -119,11 +125,17 @@ export default function Login({ onLogin }: LoginProps) {
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm mb-2 text-gray-700">
+              <label
+                htmlFor="password"
+                className="block text-sm mb-2 text-gray-700"
+              >
                 パスワード
               </label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+                <Lock
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  size={20}
+                />
                 <input
                   id="password"
                   type="password"
@@ -154,7 +166,8 @@ export default function Login({ onLogin }: LoginProps) {
           {loginError && (
             <div className="mt-4 text-center">
               <p className="text-sm text-gray-600">
-                デモ用: 管理者「admin」/ ユーザー「user_8521」、パスワード「password」
+                デモ用: 管理者「admin」/
+                ユーザー「user_8521」、パスワード「password」
               </p>
             </div>
           )}
@@ -163,6 +176,7 @@ export default function Login({ onLogin }: LoginProps) {
             <p className="text-sm text-gray-600 text-center mb-6">
               💡 管理者はPC画面、ユーザーはスマホ画面で表示されます
             </p>
+            {/*
             <p className="text-sm text-gray-600 text-center">
               アカウントをお持ちでないですか？{' '}
               <Link
@@ -172,6 +186,7 @@ export default function Login({ onLogin }: LoginProps) {
                 新規登録はこちら
               </Link>
             </p>
+            */}
           </div>
         </div>
       </div>

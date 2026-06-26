@@ -1,9 +1,1 @@
-# 依存関係（超巨大フォルダ）
-node_modules/
-
-# 環境変数（パスワードなどの秘密情報）
-.env
-
-# その他、MacやWindowsが勝手に作る不要なファイル
-.DS_Store
-Thumbs.db
+node_modules
