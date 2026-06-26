@@ -1,0 +1,55 @@
+{
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "node": true
+  },
+  "extends": [
+    "eslint:recommended",
+    "plugin:react/recommended"
+  ],
+  "parserOptions": {
+    "ecmaFeatures": {
+      "jsx": true
+    },
+    "ecmaVersion": 12,
+    "sourceType": "module"
+  },
+  "plugins": [
+    "react"
+  ],
+  "rules": {
+    /* --- プロジェクト固有の命名規約ルール --- */
+    "camelcase": ["error", { "properties": "never" }], // DB由来のスネークケースを許容
+    
+    /* 末尾命名ルール (_at, _date, is_) の意識付け */
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "VariableDeclarator > Identifier[name=/Date$/]:not([name$='_date'])",
+        "message": "日付を扱う変数は、命名規約に基づき末尾を '_date' にしてください。"
+      },
+      {
+        "selector": "VariableDeclarator > Identifier[name=/At$/]:not([name$='_at'])",
+        "message": "日時を扱う変数は、命名規約に基づき末尾を '_at' にしてください。"
+      }
+    ],
+
+    /* --- 型安全とエラーハンドリングの徹底 --- */
+    "no-console": "warn",
+    "no-unused-vars": "error",
+    
+    /* API呼び出し等の非同期処理でのtry-catch忘れ防止の意識付け */
+    "no-async-promise-executor": "error",
+    "require-await": "error",
+
+    /* React関連の設定 */
+    "react/prop-types": "off",
+    "react/react-in-jsx-scope": "off"
+  },
+  "settings": {
+    "react": {
+      "version": "detect"
+    }
+  }
+}
