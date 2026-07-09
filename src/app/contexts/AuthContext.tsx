@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
 export type UserType = 'admin' | 'user';
 
@@ -38,7 +38,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const saved = localStorage.getItem('re_mens_userInfo');
     return saved ? JSON.parse(saved) : null;
   });
+useEffect(() => {
+  setIsAuthenticated(false);
+  setUserType(null);
+  setUserInfo(null);
 
+  localStorage.removeItem('re_mens_isAuthenticated');
+  localStorage.removeItem('re_mens_userType');
+  localStorage.removeItem('re_mens_userInfo');
+}, []);
   // 変更: ログイン処理
   const login = (type: UserType, user: UserInfo) => {
     setIsAuthenticated(true);
